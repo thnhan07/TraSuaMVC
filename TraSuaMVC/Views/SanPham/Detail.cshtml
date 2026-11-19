@@ -1,0 +1,38 @@
+﻿
+@model TraSuaMVC.Models.SanPham
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<h2>CHI TIẾT SẢN PHẨM</h2>
+
+<div style="border:1px solid #ccc; padding:20px; width:400px;">
+    <h3>@Model.TenSP</h3>
+
+    @if (!string.IsNullOrEmpty(Model.HinhAnh))
+    {
+        <img src="@Url.Content("~/Images/" + Model.HinhAnh)"
+             width="250" />
+    }
+
+    <p><b>Mã sản phẩm:</b> @Model.MaSP</p>
+
+    <p><b>Tên sản phẩm:</b> @Model.TenSP</p>
+
+    <p><b>Mô tả:</b> @Model.MoTa</p>
+
+    <p>
+        <b>Giá:</b>
+        @String.Format("{0:N0} VNĐ", Model.Gia)
+    </p>
+
+    <a href="@Url.Action("ThemVaoGio", "GioHang",
+    new { id = Model.MaSP })">
+        Thêm vào giỏ hàng
+    </a>
+
+    <a href="@Url.Action("Index", "Home")">
+        Quay lại trang chủ
+    </a>
+</div>

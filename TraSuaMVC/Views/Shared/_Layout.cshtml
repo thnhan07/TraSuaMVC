@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/TraSua.css" rel="stylesheet" />
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Trà Sữa", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    
+                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    
+                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    
+                    <li>@Html.ActionLink("Giỏ hàng", "Index", "GioHang", new { area = "" }, new { @class = "nav-link" })</li>
+                    @if (Session["MaTK"] == null)
+                    {
+                        <li>@Html.ActionLink("Đăng nhập", "DangNhap", "TaiKhoan",new { area = "" }, new { @class = "nav-link" })</li>
+                        
+                        <li>@Html.ActionLink("Đăng ký", "DangKy", "TaiKhoan", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                    else
+                    {
+                        <li>
+                            <span class="navbar-text">
+                                Xin chào, @Session["HoTen"]
+                            </span>
+                        </li>
+
+                        <li>
+                            @Html.ActionLink("Đơn hàng của tôi", "Index", "DonHang", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+
+                        if (Session["VaiTro"] != null &&
+                            Session["VaiTro"].ToString() == "Admin")
+                        {
+                            <li>
+                                @Html.ActionLink("Trang quản trị", "Index", "Admin", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+                            
+                            <li>
+                                @Html.ActionLink("Quản lý sản phẩm", "Index", "SanPham", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+                            
+                            <li>
+                                @Html.ActionLink("Quản lý đơn hàng", "QuanLy", "DonHang", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+                        }
+
+                        <li>
+                            @Html.ActionLink("Đăng xuất", "DangXuat", "TaiKhoan", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <footer>
+            <p>TRÀ SỮA - HƯƠNG VỊ TUYỆT VỜI</p>
+            <p>Website bán trà sữa sử dụng ASP.NET MVC và Entity Framework</p>
+            <p>&copy; @DateTime.Now.Year - All Rights Reserved</p>
+        </footer>
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

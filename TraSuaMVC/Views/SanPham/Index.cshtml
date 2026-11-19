@@ -1,0 +1,59 @@
+﻿
+@model IEnumerable<TraSuaMVC.Models.SanPham>
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+}
+
+<h2>QUẢN LÝ SẢN PHẨM</h2>
+
+<p>
+    @Html.ActionLink("Thêm sản phẩm mới", "Create",
+            "SanPham", null, new { @class = "btn btn-success" })
+</p>
+
+@if (TempData["ThongBao"] != null)
+{
+    <p style="color:red">@TempData["ThongBao"]</p>
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Mã SP</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá</th>
+        <th>Mô tả</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MaSP</td>
+            <td>@item.TenSP</td>
+            <td>@String.Format("{0:N0} VNĐ", item.Gia)</td>
+            <td>@item.MoTa</td>
+            <td>
+                @Html.ActionLink("Sửa", "Edit",
+                         new { id = item.MaSP })
+
+                |
+
+                @using (Html.BeginForm("Delete", "SanPham",
+                    new { id = item.MaSP }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                        Xóa
+                    </button>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<p>
+    @Html.ActionLink("Về trang chủ", "Index", "Home")
+</p>

@@ -1,0 +1,50 @@
+﻿
+@model TraSuaMVC.Models.SanPham
+
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+}
+
+<h2>CẬP NHẬT SẢN PHẨM</h2>
+
+@using (Html.BeginForm("Edit", "SanPham", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(x => x.MaSP)
+
+    <div>
+        <label>Tên sản phẩm</label>
+        @Html.TextBoxFor(x => x.TenSP,
+                 new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Giá sản phẩm</label>
+        @Html.TextBoxFor(x => x.Gia,
+                 new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Mô tả</label>
+        @Html.TextAreaFor(x => x.MoTa,
+                 new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Tên file hình ảnh</label>
+        @Html.TextBoxFor(x => x.HinhAnh,
+                 new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Lưu thay đổi
+    </button>
+}
+
+<p>
+    @Html.ActionLink("Quay lại", "Index")
+</p>
+

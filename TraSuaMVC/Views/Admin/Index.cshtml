@@ -1,0 +1,126 @@
+﻿@model TraSuaMVC.ViewModels.ThongKeViewModel
+
+@{
+    ViewBag.Title = "Trang quản trị";
+}
+
+<h2>TRANG QUẢN TRỊ ADMIN</h2>
+
+<hr />
+
+<h3>Thống kê tổng quan</h3>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                Tổng sản phẩm
+            </div>
+            <div class="panel-body">
+                <h2>@Model.TongSanPham</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel panel-success">
+            <div class="panel-heading">
+                Tổng đơn hàng
+            </div>
+            <div class="panel-body">
+                <h2>@Model.TongDonHang</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                Tổng doanh thu
+            </div>
+            <div class="panel-body">
+                <h2>@Model.TongDoanhThu.ToString("N0") VNĐ</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<h3>Thống kê trạng thái đơn hàng</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Trạng thái</th>
+        <th>Số lượng</th>
+    </tr>
+
+    <tr>
+        <td>Chờ xác nhận</td>
+        <td>@Model.DonChoXacNhan</td>
+    </tr>
+
+    <tr>
+        <td>Đang giao</td>
+        <td>@Model.DonDangGiao</td>
+    </tr>
+
+    <tr>
+        <td>Đã hoàn thành</td>
+        <td>@Model.DonHoanThanh</td>
+    </tr>
+
+    <tr>
+        <td>Đã hủy</td>
+        <td>@Model.DonDaHuy</td>
+    </tr>
+</table>
+
+<hr />
+
+<h3>5 đơn hàng mới nhất</h3>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Mã đơn hàng</th>
+        <th>Mã khách hàng</th>
+        <th>Ngày đặt</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    @foreach (var item in Model.DonHangMoiNhat)
+    {
+        <tr>
+            <td>@item.MaDH</td>
+            <td>@item.MaTK</td>
+            <td>@item.NgayDat</td>
+            <td>@item.TongTien.ToString("N0") VNĐ</td>
+            <td>@item.TrangThai</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h3>Chức năng quản lý</h3>
+
+<p>
+    @Html.ActionLink(
+            "Quản lý sản phẩm",
+            "Index",
+            "SanPham",
+            null,
+            new { @class = "btn btn-primary" })
+</p>
+
+<p>
+    @Html.ActionLink(
+            "Quản lý đơn hàng",
+            "QuanLy",
+            "DonHang",
+            null,
+            new { @class = "btn btn-success" })
+</p>

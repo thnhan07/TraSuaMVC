@@ -1,0 +1,38 @@
+﻿@model IEnumerable<TraSuaMVC.Models.DonHang>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+}
+
+<h2>Lịch sử đơn hàng</h2>
+
+@if (!Model.Any())
+{
+    <p>Bạn chưa có đơn hàng nào.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>Mã đơn hàng</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Chi tiết</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaDH</td>
+                <td>@item.NgayDat</td>
+                <td>@item.TongTien.ToString("N0") VNĐ</td>
+                <td>
+                    @Html.ActionLink(
+                             "Xem chi tiết",
+                             "ChiTiet",
+                             new { id = item.MaDH })
+                </td>
+            </tr>
+        }
+    </table>
+}

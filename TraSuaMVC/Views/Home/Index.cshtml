@@ -1,0 +1,60 @@
+﻿
+@model IEnumerable<TraSuaMVC.Models.SanPham>
+
+@{
+    ViewBag.Title = "Trang chủ";
+}
+
+<div class="banner">
+    <h1>THẾ GIỚI TRÀ SỮA</h1>
+    <p>Hương vị thơm ngon – Chất lượng tuyệt vời</p>
+    <p>Chào mừng bạn đến với cửa hàng trà sữa của chúng tôi!</p>
+</div>
+
+<h2 class="text-center">DANH SÁCH SẢN PHẨM</h2>
+<hr />
+
+<h2>MENU TRÀ SỮA</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 col-sm-6">
+            <div class="product-card">
+
+                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                {
+                    <img src="@Url.Content(item.HinhAnh)"
+                         alt="@item.TenSP" />
+                }
+
+                <h3>@item.TenSP</h3>
+
+                <p>@item.MoTa</p>
+
+                <p class="product-price">
+                    @item.Gia.ToString("N0") VNĐ
+                </p>
+
+                <p>
+                    @Html.ActionLink(
+                             "Xem chi tiết",
+                             "Details",
+                             "SanPham",
+                             new { id = item.MaSP },
+                             new { @class = "btn btn-primary" })
+                </p>
+
+                <p>
+                    @Html.ActionLink(
+                             "Thêm vào giỏ",
+                             "Them",
+                             "GioHang",
+                             new { id = item.MaSP },
+                             new { @class = "btn btn-success" })
+                </p>
+
+            </div>
+        </div>
+    }
+</div>

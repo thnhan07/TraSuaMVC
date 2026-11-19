@@ -1,0 +1,40 @@
+﻿
+@model TraSuaMVC.ViewModels.DangNhapViewModel
+
+@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+<h2>ĐĂNG NHẬP</h2>
+
+@using (Html.BeginForm("DangNhap", "TaiKhoan", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(true)
+
+    <div>
+        <label>Tên đăng nhập</label>
+        @Html.TextBoxFor(x => x.TenDangNhap,
+                 new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.TenDangNhap)
+    </div>
+
+    <div>
+        <label>Mật khẩu</label>
+        @Html.PasswordFor(x => x.MatKhau,
+                 new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.MatKhau)
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Đăng nhập
+    </button>
+}
+
+<p>
+    Chưa có tài khoản?
+    @Html.ActionLink("Đăng ký", "DangKy", "TaiKhoan")
+</p>

@@ -1,0 +1,61 @@
+﻿@model IEnumerable<TraSuaMVC.Models.DonHang>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+}
+
+<h2>Quản lý đơn hàng</h2>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Mã đơn</th>
+        <th>Mã khách hàng</th>
+        <th>Ngày đặt</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th>Chi tiết</th>
+        <th>Cập nhật</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MaDH</td>
+            <td>@item.MaTK</td>
+            <td>@item.NgayDat</td>
+            <td>@item.TongTien.ToString("N0") VNĐ</td>
+            <td>@item.TrangThai</td>
+
+            <td>
+                @Html.ActionLink(
+                         "Xem",
+                         "ChiTietAdmin",
+                         new { id = item.MaDH })
+            </td>
+
+            <td>
+                @using (Html.BeginForm(
+                    "CapNhatTrangThai",
+                    "DonHang",
+                    FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    @Html.Hidden("id", item.MaDH)
+
+                    <select name="trangThai" class="form-control">
+                        <option value="Chờ xác nhận">Chờ xác nhận</option>
+                        <option value="Đang chuẩn bị">Đang chuẩn bị</option>
+                        <option value="Đang giao">Đang giao</option>
+                        <option value="Đã hoàn thành">Đã hoàn thành</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Cập nhật
+                    </button>
+                }
+            </td>
+        </tr>
+    }
+</table>

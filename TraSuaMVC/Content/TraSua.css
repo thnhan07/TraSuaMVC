@@ -1,0 +1,164 @@
+﻿
+body {
+    background-color: #fffaf5;
+    color: #44312b;
+    font-family: Arial, sans-serif;
+    padding-top: 65px;
+}
+
+h2, h3 {
+    color: #743d2b;
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+}
+
+.navbar {
+    background-color: #713c2d;
+    border: none;
+    border-radius: 0;
+}
+
+.navbar-inverse .navbar-brand,
+.navbar-inverse .navbar-nav > li > a {
+    color: white;
+}
+
+.navbar-inverse .navbar-brand {
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover {
+    background-color: #9b6048;
+    color: white;
+}
+
+
+.banner {
+    background: linear-gradient(120deg, #713c2d, #c8895e);
+    color: white;
+    padding: 55px 25px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+    .banner h1 {
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .banner p {
+        font-size: 17px;
+    }
+
+
+.product-card {
+    background-color: white;
+    border: 1px solid #eadbd0;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+    min-height: 300px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .product-card h3 {
+        font-size: 19px;
+        margin-top: 15px;
+    }
+
+.product-price {
+    color: #bd4c32;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+.btn-primary {
+    background-color: #9b5940;
+    border-color: #9b5940;
+}
+
+    .btn-primary:hover {
+        background-color: #713c2d;
+        border-color: #713c2d;
+    }
+
+.btn-success {
+    background-color: #668c58;
+    border-color: #668c58;
+}
+
+
+.table {
+    background-color: white;
+}
+
+    .table th {
+        background-color: #ead8c9;
+        color: #55382c;
+    }
+
+    .table td, .table th {
+        vertical-align: middle !important;
+    }
+
+
+.panel {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.panel-heading {
+    font-weight: bold;
+}
+
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #713c2d;
+    color: white;
+    text-align: center;
+}
+
+
+@media (max-width: 767px) {
+    body {
+        padding-top: 50px;
+    }
+
+    .banner {
+        padding: 30px 15px;
+    }
+
+        .banner h1 {
+            font-size: 25px;
+        }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}
